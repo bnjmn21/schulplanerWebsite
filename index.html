@@ -1,145 +1,289 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Schulplaner</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Lexend:wght@100..900&display=swap"
-        rel="stylesheet">
-    <link rel="prefetch" href="./dls/logo/black-logo.png">
-    <link rel="prefetch" href="./dls/logo/blue-logo.png">
-    <link rel="prefetch" href="./dls/logo/white-logo.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315FA8">
+  <meta name="description" content="Gestalte den NGB-Schulplaner 2027/2028. Vorlage herunterladen, Cover gestalten und bis zum 5. Februar 2027 abgeben.">
+  <title>Schulplaner 2027/2028 gestalten · NGB</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #315FA8;
+      --blue-dark: #21487F;
+      --blue-light: #EFF5FC;
+      --blue-line: #D5E3F4;
+      --ink: #202938;
+      --muted: #526174;
+      --line: #E2E9F2;
+      --paper: #fff;
+      --background: #F9FBFE;
+      --max: 1136px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--background); color: var(--ink); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 3px; }
+    .skip { position: absolute; top: -100px; left: 16px; padding: 10px 18px; background: var(--paper); color: var(--ink); z-index: 30; }
+    .skip:focus { top: 12px; }
+    .container { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .topline { height: 5px; background: var(--blue); }
+    .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; min-height: 88px; }
+    .identity { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .identity-mark { width: 52px; height: 52px; border-radius: 13px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 850; font-size: 17px; letter-spacing: -.7px; }
+    .identity-name { font-size: 12px; font-weight: 750; letter-spacing: .09em; line-height: 1.45; text-transform: uppercase; }
+    .nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 3vw, 30px); align-items: center; }
+    .nav a { font-size: 14px; font-weight: 650; text-decoration: none; color: #48566B; }
+    .nav a:hover { color: var(--blue); }
+    .hero { padding-block: clamp(55px, 7vw, 100px) clamp(65px, 7vw, 105px); background: var(--paper); }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(40px, 6vw, 96px); }
+    .eyebrow { margin: 0 0 21px; font-size: 12px; text-transform: uppercase; font-weight: 800; letter-spacing: .17em; color: var(--blue); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; font-size: clamp(48px, 5.8vw, 85px); line-height: 1.02; letter-spacing: -.068em; font-weight: 800; margin-bottom: 29px; }
+    h1 span { color: var(--blue); }
+    .intro { max-width: 510px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; color: #4B586B; margin-bottom: 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 17px 26px; align-items: center; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 54px; padding: 15px 23px; background: var(--blue); color: #fff; border: 2px solid var(--blue); border-radius: 8px; font-size: 15px; line-height: 1.2; font-weight: 750; text-decoration: none; transition: background-color .16s ease, border-color .16s ease, transform .16s ease; }
+    .button:hover { background: var(--blue-dark); border-color: var(--blue-dark); transform: translateY(-1px); }
+    .button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .text-link { font-weight: 700; font-size: 15px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .text-link:hover { color: var(--blue); }
+    .must { display: flex; align-items: center; gap: 10px; margin-top: 17px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .must::before { content: ""; width: 7px; height: 7px; background: var(--blue); border-radius: 100%; flex: 0 0 auto; }
+    .date-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-top: 28px; margin-top: 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .date-note strong { color: var(--ink); font-size: 16px; }
+    .preview-frame { padding: clamp(24px, 3.4vw, 48px); background: var(--blue-light); border: 1px solid var(--blue-line); border-radius: 16px; }
+    .preview-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 750; color: var(--blue-dark); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 18px; }
+    .preview-page { margin: 0 auto; width: min(100%, 290px); overflow: hidden; border-radius: 3px; box-shadow: 0 10px 28px rgba(30, 65, 120, .13), 0 1px 4px rgba(30, 65, 120, .07); background: #fff; }
+    .preview-page img { width: 100%; height: auto; aspect-ratio: 1825 / 2551; object-fit: cover; }
+    .preview-caption { margin: 17px auto 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .section { padding-block: 84px 90px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 37px; }
+    .small-label { color: var(--blue); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; margin-bottom: 13px; }
+    h2 { font-size: clamp(32px, 3.6vw, 47px); letter-spacing: -.045em; line-height: 1.12; margin-bottom: 0; }
+    .heading-side { max-width: 360px; color: var(--muted); font-size: 15px; margin-bottom: 2px; }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 35px; }
+    .steps li { padding-top: 22px; border-top: 2px solid var(--blue-line); }
+    .step-number { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--blue); display: block; margin-bottom: 22px; }
+    h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.025em; margin-bottom: 11px; }
+    .steps p { color: var(--muted); margin-bottom: 0; max-width: 310px; }
+    .template-section { background: var(--blue-light); border-top: 1px solid var(--blue-line); border-bottom: 1px solid var(--blue-line); }
+    .template-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding-block: 56px; }
+    .template-grid h2 { margin-bottom: 17px; }
+    .template-grid p:not(.small-label) { max-width: 615px; color: #47566B; margin: 0; }
+    .template-actions { display: grid; justify-items: start; gap: 12px; }
+    .template-grid .button { min-width: 245px; }
+    .downloads-section { background: var(--paper); border-top: 1px solid var(--line); }
+    .logo-picker { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 36px; align-items: center; padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--background); }
+    .logo-picker p { max-width: 420px; color: var(--muted); margin-bottom: 22px; }
+    .logo-picker label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 750; }
+    .logo-picker select { min-height: 46px; width: min(100%, 300px); padding: 10px 38px 10px 13px; border: 1px solid #B9C9DC; border-radius: 7px; background: var(--paper); color: var(--ink); font: inherit; }
+    .logo-preview-panel { display: grid; place-items: center; min-height: 220px; padding: 30px; border: 1px solid var(--line); border-radius: 10px; background: #E8F0FA; transition: background-color .16s ease; }
+    .logo-preview-panel[data-color="white"] { background: var(--blue-dark); }
+    .logo-preview-panel img { width: min(100%, 340px); max-height: 130px; object-fit: contain; }
+    .logo-download-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 17px; }
+    .logo-download-links span { width: 100%; color: var(--muted); font-size: 13px; }
+    .logo-download-links a { display: inline-flex; min-height: 42px; align-items: center; padding: 9px 14px; border: 1px solid var(--blue-line); border-radius: 7px; color: var(--blue-dark); font-size: 14px; font-weight: 750; text-decoration: none; }
+    .logo-download-links a:hover { background: var(--blue-light); }
+    .submission-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 65px; }
+    .deadline { margin-top: 25px; color: var(--blue-dark); font-size: 16px; font-weight: 750; }
+    .submission-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .submission-ways article { border-top: 2px solid var(--blue-line); padding-top: 24px; }
+    .submission-ways h3 { font-size: 19px; margin-bottom: 9px; }
+    .submission-ways p { color: var(--muted); margin-bottom: 13px; }
+    .submission-ways a { text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--blue-dark); font-weight: 700; overflow-wrap: anywhere; }
+    .submission-note { grid-column: 1 / -1; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.6; }
+    footer { border-top: 1px solid var(--line); background: white; }
+    .footer-inner { min-height: 90px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; color: var(--muted); font-size: 13px; }
+    .footer-inner a { color: var(--blue-dark); text-underline-offset: 3px; }
+    @media (max-width: 800px) {
+      .hero-grid { gap: 35px; grid-template-columns: 1fr 0.8fr; }
+      .preview-frame { padding: 18px; }
+      .steps { gap: 20px; }
+      .submission-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(calc(100% - 36px), var(--max)); }
+      .header-inner { min-height: 74px; }
+      .identity-mark { height: 43px; width: 43px; border-radius: 11px; font-size: 15px; }
+      .identity-name { font-size: 10px; }
+      .nav a { display: none; }
+      .nav a:last-child { display: inline; }
+      .hero { padding-block: 52px 65px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(45px, 11.5vw, 65px); margin-bottom: 23px; }
+      .intro { font-size: 17px; }
+      .preview-frame { padding: 24px; }
+      .preview-page { max-width: 210px; }
+      .preview-top { font-size: 10px; }
+      .date-note { margin-top: 28px; }
+      .section { padding-block: 65px; }
+      .section-heading { display: block; }
+      .heading-side { margin-top: 15px; }
+      .steps { grid-template-columns: 1fr; gap: 26px; }
+      .steps li { padding-top: 17px; }
+      .step-number { margin-bottom: 12px; }
+      .template-grid { grid-template-columns: 1fr; gap: 24px; padding-block: 47px; }
+      .template-grid .button { width: 100%; }
+      .template-actions { width: 100%; }
+      .logo-picker { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+      .logo-preview-panel { min-height: 170px; }
+      .submission-ways { grid-template-columns: 1fr; gap: 20px; }
+      .footer-inner { padding-block: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
 </head>
-
 <body>
-    <h1>SCHULPLANER 2026/2027</h1>
-    <section>
-        <h2>Anforderungen</h2>
-        <div class="section-content">
-            <ul>
-                <li>Digital oder von Hand gemalt</li>
-                <li>Kreativ und mit Bezug zum NGB</li>
-                <li>Format: A5, Hochformat</li>
-                <li>Bei digitalen Bildern: mindestens 300dpi (1.825 × 2.551 Pixel)</li>
-                <li>Sollte Titel (Schulplaner 2026/2027), Namensfeld und Schullogo enthalten</li>
-            </ul>
-            <hr>
-            <p>
-                <strong>Achtung</strong>: Bei der Herstellung werden an jeder Seite 3mm abgeschnitten
-                und die Spiralbindung kommt an der linken Seite ins Bild,
-                deshalb sollte Text nicht zu weit außen sein.
-                (Siehe Vorlage)<br>
-                Bei handgemalten Bildern kann das Schullogo auch gemalt sein, oder es kann Platz gelassen werden,
-                damit wir das Logo später einfügen können.
-            </p>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="https://www.neues-gymnasium-bochum.de/cms/" aria-label="Neues Gymnasium Bochum – Schulwebsite">
+        <span class="identity-mark" aria-hidden="true">NGB</span>
+        <span class="identity-name">Neues Gymnasium<br>Bochum</span>
+      </a>
+      <nav class="nav" aria-label="Seitennavigation">
+        <a href="#mitmachen">So geht’s</a>
+        <a href="#vorlage">Vorlage</a>
+        <a href="#abgabe">Abgabe</a>
+        <a href="#downloads">Downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="hero" aria-labelledby="haupttitel">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">NGB · Cover-Wettbewerb</p>
+          <h1 id="haupttitel">Gestalte den <span>Schulplaner 2027/2028.</span></h1>
+          <p class="intro">Deine Idee. Dein Design. Unser Schulplaner. Ob gemalt, gezeichnet oder digital – wir freuen uns auf deinen Entwurf!</p>
+          <div class="actions">
+            <a class="button" href="dls/vorlage.png" download="NGB-Vorlage-Schulplaner-2027-2028.png">
+              Vorlage herunterladen
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+            </a>
+            <a class="text-link" href="#mitmachen">Anleitung ansehen</a>
+          </div>
+          <p class="must">Bitte verwende für deinen Entwurf die bereitgestellte Vorlage.</p>
+          <div class="date-note"><span>Abgabeschluss</span><strong>Freitag, 5. Februar 2027</strong></div>
         </div>
-    </section>
-    <section>
-        <h2>Abgabe</h2>
-        <div class="section-content">
-            <p>
-                Abgabe bis zum <strong>15.3.2026</strong>:<br>
-                Name und Klasse nicht vergessen!<br><br>
-                Abgabe möglich per:
-            </p>
-            <ul>
-                <li>Postfach im Sekretariat</li>
-                <li>E-Mail an <a
-                        href="mailto:foerderverein@neues-gymnasium-bochum">foerderverein@neues-gymnasium-bochum.de</a></li>
-            </ul>
+        <div class="preview-frame">
+          <div class="preview-top"><span>Deine Arbeitsvorlage</span><span>2027 / 28</span></div>
+          <div class="preview-page"><img src="dls/vorlage.png" alt="Vorlage für das Titelbild des Schulplaners 2027/2028 mit markierten Flächen für Schullogo, Titel und Namensfeld" width="1825" height="2551"></div>
+          <p class="preview-caption">Die Vorlage ist die Grundlage für deinen Entwurf.</p>
         </div>
+      </div>
     </section>
-    <section>
-        <h2>Downloads & Anhänge</h2>
-        <div class="section-content">
-            <h3>Vorlage</h3>
-            <p>
-            <div id="vorlage-dl-container"><a href="./dls/vorlage.png" download="Schulplaner Vorlage">Vorlage
-                    herunterladen</a></div>
-            Die Vorlage enthält Markierungen für die Spiralbindung und den Rand
-            und hat bereits die richtigen Maße, damit deine Abgabe perfekt wird.
-            <br>
-            Wenn du digital arbeitest, kannst du die Vorlage herunterladen,
-            in deinem Malprogramm öffnen, auf einer neuen Ebene drüber malen
-            und jederzeit überprüfen, ob alles passt.
-            </p>
-            <h3>Schullogo</h3>
-            <p>
-                Hier kannst du dir das Schullogo in verschiedenen Farben herunterladen.
-                <br><br>
-                Schullogo in
-                <select id="schullogo-dl-color">
-                    <option value="blue">Blau</option>
-                    <option value="white">Weiß</option>
-                    <option value="black">Schwarz</option>
-                </select>
-                :
-            </p>
-            <div id="schullogo-dl">
-                <div id="schullogo-prev-container"></div>
-                <div id="schullogo-dl-btns">
-                    <span>Download als</span>
-                    <a href="dls/logo/blue-logo.png" id="schullogo-dl-png" download="NGB Logo Blau">.png</a>
-                    <a href="dls/logo/blue-logo.svg" id="schullogo-dl-svg" download="NGB Logo Blau">.svg</a>
-                    <button id="schullogo-dl-help-open">?</button>
-                </div>
-                <dialog id="schullogo-dl-help">
-                    <p>
-                        Das Schullogo kannst du als PNG oder SVG-Datei herunterladen.
-                        In den meisten Fällen solltest du PNG auswählen da es von
-                        praktisch allen Malprogrammen unterstützt wird. SVG-Dateien
-                        haben in manchen Fällen Vorteile gegenüber PNG, deshalb wird
-                        die Option auch angeboten.
-                    </p>
-                    <div id="schullogo-dl-help-close-container">
-                        <button id="schullogo-dl-help-close">Schließen</button>
-                    </div>
-                </dialog>
+
+    <section id="mitmachen" class="section container" aria-labelledby="schritte-titel">
+      <div class="section-heading">
+        <div><p class="small-label">Mitmachen</p><h2 id="schritte-titel">So einfach geht’s.</h2></div>
+        <p class="heading-side">Drei Schritte bis zu deinem eigenen Schulplaner-Cover.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-number">01</span><h3>Vorlage herunterladen</h3><p>Nutze die bereitgestellte Vorlage und lass die vorgegebenen Bereiche frei.</p></li>
+        <li><span class="step-number">02</span><h3>Titelbild gestalten</h3><p>Was macht unsere Schule besonders? Lass deiner Kreativität freien Lauf! Du kannst auf Papier oder digital arbeiten.</p></li>
+        <li><span class="step-number">03</span><h3>Entwurf abgeben</h3><p><strong>Auf Papier:</strong> Beschrifte dein Bild, lege es in die Box im Sekretariat und trage dich in die Liste ein. <strong>Digital:</strong> Schicke deine Datei per E-Mail.</p></li>
+      </ol>
+    </section>
+
+    <section class="template-section" id="vorlage" aria-labelledby="vorlage-titel">
+      <div class="container template-grid">
+        <div>
+          <p class="small-label">Vorlage</p>
+          <h2 id="vorlage-titel">Deine Vorlage für den Entwurf.</h2>
+          <p>Für den Wettbewerb muss die bereitgestellte Vorlage verwendet werden. Sie markiert die Bereiche für Schullogo, Titel und Namensfeld.</p>
+        </div>
+        <div class="template-actions">
+          <a class="button" href="dls/vorlage.png" download="NGB-Vorlage-Schulplaner-2027-2028.png">
+            Vorlage als PNG laden
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+          </a>
+          <a class="text-link" href="dls/vorlage_zum_ausdrucken.pdf" download="NGB-Vorlage-zum-Ausdrucken.pdf">Druckfertige Vorlage als PDF herunterladen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section downloads-section" id="downloads" aria-labelledby="downloads-titel">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="small-label">Downloads</p><h2 id="downloads-titel">Das Schullogo.</h2></div>
+          <p class="heading-side">Wähle die passende Farbe und lade das Logo als PNG oder SVG herunter.</p>
+        </div>
+        <div class="logo-picker">
+          <div>
+            <p>PNG-Dateien eignen sich für die meisten Malprogramme. SVG-Dateien lassen sich ohne Qualitätsverlust skalieren.</p>
+            <label for="logo-color">Logofarbe</label>
+            <select id="logo-color">
+              <option value="blue">Blau</option>
+              <option value="white">Weiß</option>
+              <option value="black">Schwarz</option>
+            </select>
+            <div class="logo-download-links" aria-live="polite">
+              <span>Schullogo herunterladen als</span>
+              <a id="logo-png" href="dls/logo/blue-logo.png" download="NGB-Schullogo-Blau.png">PNG herunterladen</a>
+              <a id="logo-svg" href="dls/logo/blue-logo.svg" download="NGB-Schullogo-Blau.svg">SVG herunterladen</a>
             </div>
+          </div>
+          <div class="logo-preview-panel" id="logo-preview-panel" data-color="blue">
+            <img id="logo-preview" src="dls/logo/blue-logo.svg" alt="Schullogo in Blau" width="1505" height="758">
+          </div>
         </div>
+      </div>
     </section>
-    <script>
-        const slHelpOpen = document.getElementById("schullogo-dl-help-open");
-        const slHelpClose = document.getElementById("schullogo-dl-help-close");
-        const slHelpDialog = document.getElementById("schullogo-dl-help");
-        const slColor = document.getElementById("schullogo-dl-color");
-        const slPrevContainer = document.getElementById("schullogo-prev-container");
-        const slDlPng = document.getElementById("schullogo-dl-png");
-        const slDlSvg = document.getElementById("schullogo-dl-svg");
 
-        slHelpOpen.addEventListener("click", () => {
-            slHelpDialog.showModal();
-        });
-        slHelpClose.addEventListener("click", () => {
-            slHelpDialog.close();
-        });
+    <section class="section container" id="abgabe" aria-labelledby="abgabe-titel">
+      <div class="submission-grid">
+        <div>
+          <p class="small-label">Abgabe</p>
+          <h2 id="abgabe-titel">Dein Cover ist fertig?</h2>
+          <p class="deadline">Abgabe bis Freitag, 5. Februar 2027</p>
+        </div>
+        <div class="submission-ways">
+          <article>
+            <h3>Auf Papier</h3>
+            <p><strong>Beschrifte dein Bild mit deinem Namen und deiner Klasse.</strong> Lege es in die bereitgestellte Box im Sekretariat und <strong>trage dich in die Liste ein</strong>.</p>
+            <p>Der Förderverein holt die Box am <strong>5. Februar 2027</strong> ab.</p>
+          </article>
+          <article>
+            <h3>Digital</h3>
+            <p>Schicke deine Datei an den Förderverein. Schreib Namen und Klasse in die E-Mail.</p>
+            <a href="mailto:foerderverein@neues-gymnasium-bochum.de?subject=Schulplaner%202027%2F2028%20%E2%80%93%20Cover-Wettbewerb">E-Mail an den Förderverein</a>
+          </article>
+          <p class="submission-note"><strong>Bitte beachten:</strong> Für unbeschriftete oder verloren gegangene Bilder übernimmt der Förderverein keine Haftung.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <span>Neues Gymnasium Bochum · Schulplaner 2027/2028</span>
+      <a href="https://www.neues-gymnasium-bochum.de/cms/">Zur Schulwebsite</a>
+    </div>
+  </footer>
+  <script>
+    const logoColor = document.getElementById("logo-color");
+    const logoPreview = document.getElementById("logo-preview");
+    const logoPreviewPanel = document.getElementById("logo-preview-panel");
+    const logoPng = document.getElementById("logo-png");
+    const logoSvg = document.getElementById("logo-svg");
+    const logoColors = { blue: "Blau", white: "Weiß", black: "Schwarz" };
 
-        const lsPrev = document.createElement("img");
-        lsPrev.src = `./dls/logo/${slColor.value}-logo.svg`;
-        lsPrev.alt = "Schullogo";
-        slPrevContainer.appendChild(lsPrev);
-
-        slDlPng.href = `./dls/logo/${slColor.value}-logo.png`;
-        slDlPng.download = `NGB Logo ${{ blue: "Blau", white: "Weiß", black: "Schwarz" }[slColor.value]}`;
-        slDlSvg.href = `./dls/logo/${slColor.value}-logo.svg`;
-        slDlSvg.download = `NGB Logo ${{ blue: "Blau", white: "Weiß", black: "Schwarz" }[slColor.value]}`;
-
-        slColor.addEventListener("input", () => {
-            lsPrev.src = `./dls/logo/${slColor.value}-logo.svg`;
-            lsPrev.alt = "Schullogo";
-
-            slDlPng.href = `./dls/logo/${slColor.value}-logo.png`;
-            slDlPng.download = `NGB Logo ${{ blue: "Blau", white: "Weiß", black: "Schwarz" }[slColor.value]}`;
-            slDlSvg.href = `./dls/logo/${slColor.value}-logo.svg`;
-            slDlSvg.download = `NGB Logo ${{ blue: "Blau", white: "Weiß", black: "Schwarz" }[slColor.value]}`;
-        });
-
-    </script>
-    <div id="bg-filler"></div>
+    logoColor.addEventListener("change", () => {
+      const color = logoColor.value;
+      const colorName = logoColors[color];
+      logoPreview.src = `dls/logo/${color}-logo.svg`;
+      logoPreview.alt = `Schullogo in ${colorName}`;
+      logoPreviewPanel.dataset.color = color;
+      logoPng.href = `dls/logo/${color}-logo.png`;
+      logoPng.download = `NGB-Schullogo-${colorName}.png`;
+      logoSvg.href = `dls/logo/${color}-logo.svg`;
+      logoSvg.download = `NGB-Schullogo-${colorName}.svg`;
+    });
+  </script>
 </body>
-
 </html>
